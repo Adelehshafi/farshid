@@ -1,23 +1,23 @@
 # Farshid: a local business guide for Tehran
 
-Find cafés, dentists, mechanics and more, compare them on a map, read reviews and book. The interface works in Persian (right to left) and English.
+Find cafés, dentists, mechanics, and more, compare them on a map, read reviews, and book a visit. It opens in English, with a button for Persian (right to left).
 
-**Live demo:** https://adelehshafi.github.io/farshid/
+**Live demo:** https://adelehshafi.github.io/farshid/ (in Persian: https://adelehshafi.github.io/farshid/?lang=fa)
 
 ![Home page in English](docs/home-en.jpg)
-![Collections and popular places in Persian](docs/listings.jpg)
+![Collections and popular places](docs/listings.jpg)
 
 ## What you can try
 
 - Search by category and neighborhood, with an interactive city map
-- Business pages with reviews, photos, questions and opening hours
-- Bookings, saved places and a demo login (the code is shown on screen)
+- Business pages with reviews, photos, questions, and opening hours
+- Bookings, saved places, and a demo login (the code is shown on screen)
 - A business owner area with statistics, and an admin area for reviews and categories
-- Persian and English, light and dark
+- English and Persian, light and dark
 
 ## Built with
 
-HTML, CSS and JavaScript, with no framework and no build step. Map data © OpenStreetMap contributors.
+HTML, CSS, and JavaScript, with no framework and no build step. Map data © OpenStreetMap contributors.
 
 ## Run it
 
@@ -27,7 +27,7 @@ Open `index.html` in a browser, or serve the folder with any static server.
 
 ## Note
 
-This is an interactive front-end prototype. Names, prices and contact details are sample data, and nothing is sent to a server.
+This is an interactive front-end prototype. Names, prices, and contact details are sample data, and nothing is sent to a server.
 
 ---
 

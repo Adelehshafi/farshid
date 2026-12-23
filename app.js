@@ -9,10 +9,10 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   /* ================= Preferences & store ================= */
-  let prefs = { lang: 'fa', theme: null };
+  let prefs = { lang: 'en', theme: null };
   try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); } catch (e) { /* storage unavailable */ }
   const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) { /* ignore */ } };
-  let lang = prefs.lang === 'en' ? 'en' : 'fa';
+  let lang = document.documentElement.lang === 'fa' ? 'fa' : 'en'; prefs.lang = lang;
 
   const freshSeed = () => JSON.parse(JSON.stringify(D.seed));
   let db = null;
@@ -42,6 +42,8 @@
     if (v === undefined) v = I18N.fa[key];
     if (v === undefined) return key;
     if (typeof v === 'string' && vars) v = v.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ''));
+    /* “1 places” reads “1 place” in English */
+    if (typeof v === 'string' && vars && lang === 'en' && String(vars.n) === '1') v = v.replace(/(^|\s)1 ((?:open |unanswered )?)(place|result|day|star|listing|report|review|photo|booking)s\b/g, '$11 $2$3');
     return v;
   }
   const L = o => (o == null ? '' : typeof o === 'string' ? o : (o[lang] || o.fa || o.en || ''));
@@ -51,7 +53,11 @@
   const R1 = r => N(r, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const digits = s => (lang === 'fa' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s));
   const toAscii = s => String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-  const fmtTime = s => digits(s);
+  /* 24-hour clock in Persian, 12-hour in English: 21:30 -> 9:30 PM */
+  const fmtTime = s => {
+    const m = lang === 'fa' ? null : /^(\d{1,2}):(\d{2})$/.exec(s);
+    return m ? `${m[1] % 12 || 12}${m[2] === '00' ? '' : ':' + m[2]} ${m[1] % 24 < 12 ? 'AM' : 'PM'}` : digits(s);
+  };
   const pct = () => (lang === 'fa' ? '٪' : '%');
   const toman = n => (n === 0 ? t('biz.free') : `${N(n)} <small>${t('biz.toman')}</small>`);
   function relTime(ts) {
@@ -63,10 +69,10 @@
     if (a < 86400 * 365) return rtf.format(Math.round(s / 86400 / 30), 'month');
     return rtf.format(Math.round(s / 86400 / 365), 'year');
   }
-  const fmtDate = (ts, o = { year: 'numeric', month: 'long', day: 'numeric' }) => new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : 'en-GB', o).format(new Date(ts));
+  const fmtDate = (ts, o = { year: 'numeric', month: 'long', day: 'numeric' }) => new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : 'en-US', o).format(new Date(ts));
   const tDate = off => D.tDate(off);
   const dowOf = ds => new Date(ds + 'T12:00:00Z').getUTCDay();
-  const fmtDay = (ds, o = { weekday: 'long', day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : 'en-GB', Object.assign({ timeZone: 'UTC' }, o)).format(new Date(ds + 'T12:00:00Z'));
+  const fmtDay = (ds, o = { weekday: 'long', day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : 'en-US', Object.assign({ timeZone: 'UTC' }, o)).format(new Date(ds + 'T12:00:00Z'));
   const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
   const AMEN = ['wifi', 'parking', 'card', 'outdoor', 'wheelchair', 'reserve', 'delivery', 'kids', 'ac', 'appoint'];
   const AMEN_IC = { wifi: 'wifi', parking: 'parking', card: 'card', outdoor: 'tree', wheelchair: 'wheelchair', reserve: 'calendar', delivery: 'truck', kids: 'kids', ac: 'snow', appoint: 'clock' };
@@ -611,7 +617,7 @@
       <div class="foot-col"><h4><a href="#for-business">${t('footer.business')}</a></h4><ul><li><a href="#add-business">${t('nav.addBiz')}</a></li><li><a href="#owner">${t('footer.dash')}</a></li><li><a href="#for-business">${t('footer.plans')}</a></li></ul></div>
       <div class="foot-col"><h4><a href="#about">${t('footer.company')}</a></h4><ul><li><a href="#about">${t('footer.about2')}</a></li><li><a href="#contact">${t('footer.contact')}</a></li><li><a href="#privacy">${t('footer.privacy')}</a></li></ul></div>
     </div><div class="foot-bottom"><span>${t('footer.note', { y: digits(new Date().getFullYear()) })}</span>
-      <span class="prefs"><button type="button" class="lang-btn" data-action="theme">${ic(isDark() ? 'sun' : 'moon')} ${t(isDark() ? 'foot.light' : 'foot.dark')}</button><button type="button" class="lang-btn" data-action="lang">${lang === 'fa' ? 'English' : 'فارسی'}</button></span></div></div>`;
+      <span class="prefs"><button type="button" class="lang-btn" data-action="theme">${ic(isDark() ? 'sun' : 'moon')} ${t(isDark() ? 'foot.light' : 'foot.dark')}</button><button type="button" class="lang-btn" data-action="lang" lang="${lang === 'fa' ? 'en' : 'fa'}">${lang === 'fa' ? 'English' : 'فارسی'}</button></span></div></div>`;
   }
 
   /* ================= Views ================= */
@@ -1700,7 +1706,7 @@
     },
     'fq-reset'() { const keep = S.fq; S.fq = freshQuery(); S.fq.text = keep.text; S.fq.where = keep.where; S.fq.cat = keep.cat; const m = $('#modalRoot .modal'); if (m) m.innerHTML = filtersModal(); },
     'fq-apply'() { S.q = S.fq; S.fq = null; closeModal(); if (S.route.startsWith('search')) rerender(); else go('search'); },
-    lang() { lang = lang === 'fa' ? 'en' : 'fa'; prefs.lang = lang; savePrefs(); $('#toastHost').innerHTML = ''; applyLang(); renderFooter(); rerender(); },
+    lang() { lang = lang === 'fa' ? 'en' : 'fa'; prefs.lang = lang; savePrefs(); if (location.search) history.replaceState(null, '', location.pathname + location.hash); $('#toastHost').innerHTML = ''; applyLang(); renderFooter(); rerender(); },
     theme() { prefs.theme = isDark() ? 'light' : 'dark'; savePrefs(); document.documentElement.setAttribute('data-theme', prefs.theme); renderHeader(); renderFooter(); },
     menu() { S.menuOpen = !S.menuOpen; S.notifOpen = false; renderHeader(); if (S.menuOpen) { const f = $('.dropdown a'); if (f) f.focus(); } },
     logout() { db.session = null; save(); toast(t('login.out'), 'logout'); go('home'); renderHeader(); },
