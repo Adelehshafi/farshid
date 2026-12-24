@@ -7,6 +7,10 @@ Find cafés, dentists, mechanics, and more, compare them on a map, read reviews,
 ![Home page in English](docs/home-en.jpg)
 ![Collections and popular places](docs/listings.jpg)
 
+## The business problem
+
+People choose a local business from scattered posts and old reviews. Owners have no simple way to show their hours, answer questions, or take a booking.
+
 ## What you can try
 
 - Search by category and neighborhood, with an interactive city map
@@ -14,6 +18,13 @@ Find cafés, dentists, mechanics, and more, compare them on a map, read reviews,
 - Bookings, saved places, and a demo login (the code is shown on screen)
 - A business owner area with statistics, and an admin area for reviews and categories
 - English and Persian, light and dark
+
+## Engineering notes
+
+- The city map is drawn from vector data in the page, so it needs no map service or API key.
+- Text typed by visitors is escaped before it is shown.
+- Saved places and bookings stay in this browser (`localStorage`), and the page still works when storage is blocked.
+- Dates, digits, and clock format follow the language: 12-hour in English, 24-hour in Persian.
 
 ## Built with
 
@@ -28,6 +39,10 @@ Open `index.html` in a browser, or serve the folder with any static server.
 ## Note
 
 This is an interactive front-end prototype. Names, prices, and contact details are sample data, and nothing is sent to a server.
+
+## License
+
+The code is available under the [MIT License](LICENSE). Map data © OpenStreetMap contributors keeps its own license (ODbL).
 
 ---
 
