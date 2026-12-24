@@ -1488,7 +1488,7 @@
   }
 
 
-  /* ================= SEO: page meta and LocalBusiness structured data ================= */
+  /* ================= SEO: page meta ================= */
   function updateSeo(r) {
     const head = document.head;
     const meta = (sel, attr, key, val) => { let m = head.querySelector(sel); if (!m) { m = document.createElement('meta'); m.setAttribute(attr, key); head.appendChild(m); } m.setAttribute('content', val); };
@@ -1496,14 +1496,9 @@
     let desc = t('meta.desc'), ld = null;
     if (b && b.status === 'live') {
       const c = catById(b.cat), h = hood(b.hood);
-      document.title = `${L(b.name)} · ${L(c)} ${lang === 'fa' ? 'در' : 'in'} ${L(h)} | Farshid`;
-      desc = `${L(b.about)}`.slice(0, 158);
-      const days = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].filter((_, i) => !(b.hours.off || []).includes(i));
-      ld = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: L(b.name), description: desc, telephone: b.phone,
-        address: { '@type': 'PostalAddress', streetAddress: L(b.addr), addressLocality: lang === 'fa' ? 'تهران' : 'Tehran', addressCountry: 'IR' },
-        geo: { '@type': 'GeoCoordinates', latitude: b.lat, longitude: b.lng }, priceRange: '$'.repeat(b.price),
-        openingHours: `${days.join(',')} ${b.hours.o}-${b.hours.c === '24:00' ? '23:59' : b.hours.c}` };
-      if (bizCount(b)) ld.aggregateRating = { '@type': 'AggregateRating', ratingValue: +bizRating(b).toFixed(1), reviewCount: bizCount(b) };
+      document.title = `${L(b.name)} · ${L(c)} ${lang === 'fa' ? 'در' : 'in'} ${L(h)} | Farshid demo`;
+      desc = `${lang === 'fa' ? 'نمونهٔ ساختگی: ' : 'Sample listing: '}${L(b.about)}`.slice(0, 158);
+      // The businesses are samples, so no LocalBusiness or rating data is given to search engines.
     }
     meta('meta[name="description"]', 'name', 'description', desc);
     meta('meta[property="og:title"]', 'property', 'og:title', document.title);

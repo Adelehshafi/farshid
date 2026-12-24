@@ -1,7 +1,7 @@
 /* Farshid demo: UI strings. {name} placeholders are filled by t(key, vars). */
 window.FD_I18N = {
   fa: {
-    'meta.title': 'Farshid · راهنمای محلی تهران', 'home.how1go': 'شروع جستجو', 'home.how2go': 'دیدن بهترین امتیازها', 'home.how3go': 'نوشتن نظر', 'meta.desc': 'Farshid؛ بهترین رستوران‌ها، کافه‌ها و خدمات محلی تهران با نظرهای واقعی، ساعت کاری زنده و نقشه‌ی شهر.',
+    'meta.title': 'فرشید (نمونه) · راهنمای محلی تهران', 'home.how1go': 'شروع جستجو', 'home.how2go': 'دیدن بهترین امتیازها', 'home.how3go': 'نوشتن نظر', 'meta.desc': 'نمونهٔ راهنمای کسب‌وکارهای شهر با نقشه، نظر و رزرو. کسب‌وکارها و نظرها ساختگی‌اند.',
     'nav.forBiz': 'برای کسب‌وکارها',
     'nav.addBiz': 'ثبت کسب‌وکار',
     'nav.login': 'ورود',
@@ -455,7 +455,7 @@ window.FD_I18N = {
   },
 
   en: {
-    'meta.title': 'Farshid · Your local guide to Tehran', 'home.how1go': 'Start searching', 'home.how2go': 'See top rated', 'home.how3go': 'Write a review', 'meta.desc': 'Farshid: discover Tehran’s best restaurants, cafés, and local services with real reviews, live opening hours, and a city map.',
+    'meta.title': 'Farshid demo · Your local guide to Tehran', 'home.how1go': 'Start searching', 'home.how2go': 'See top rated', 'home.how3go': 'Write a review', 'meta.desc': 'Demo of a local business guide with a city map, reviews, and bookings. The businesses and reviews are samples.',
     'nav.forBiz': 'For business',
     'nav.addBiz': 'List your business',
     'nav.login': 'Log in',
